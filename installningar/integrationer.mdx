@@ -55,6 +55,20 @@ När Fortnox är kopplat kan du klicka på **Konfigurera** för att se synkstati
 Fortnox är ännu inte allmänt tillgängligt. Kontakta oss om du vill få tillgång. Under tiden kan du exportera [SIE-filer](/hyror/aviseringdetaljer) för att föra över verifikat till ditt bokföringssystem.
 </Note>
 
+### Bankkoppling (Enable Banking)
+
+Hämtar bokförda inbetalningar direkt från organisationens bankkonton via Enable Banking och lägger dem på sidan [Inbetalningar](/hyror/betalningsavstamning), där de matchas mot obetalda aviseringar. Hämtningen sker automatiskt flera gånger om dagen, eller manuellt med **Hämta från bank nu**. Integrationen aktiveras per organisation via en funktionsflagga – om den är aktiverad ser du Bankkoppling under tillgängliga integrationer.
+
+**Koppla Bankkoppling:**
+
+1. Gå till **Inställningar > Integrationer**.
+2. Leta upp **Bankkoppling** under tillgängliga integrationer.
+3. Klicka på **Koppla** och välj **bank** och **kontotyp** (Företagskonto eller Privatkonto).
+4. Klicka på **Fortsätt till banken** – du skickas till bankens egen sida där du godkänner åtkomsten.
+5. När du kommer tillbaka till Tenovo väljer du vilka bankkonton inbetalningar ska hämtas från. Har organisationen flera juridiska personer anger du även vilken juridisk person respektive konto tillhör.
+
+Medgivandet hos banken gäller i cirka 90 dagar. När det löper ut visar kortet statusen **Inloggningen har löpt ut** – auktorisera på nytt för att återuppta hämtningen. Läs mer på sidan om [inbetalningar](/hyror/betalningsavstamning).
+
 ### Nordic Propeye
 
 Hämtar förbrukningsmätare och avläsningar för el, vatten och värme från Nordic Propeye och kopplar dem till rätt hyresobjekt. Det gör att du kan fakturera förbrukning utan att manuellt föra in avläsningar.

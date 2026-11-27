@@ -147,7 +147,8 @@
         "icon": "megaphone",
         "expanded": true,
         "pages": [
-          "meddelanden"
+          "meddelanden",
+          "flode"
         ]
       },
       {

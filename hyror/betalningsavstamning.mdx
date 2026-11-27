@@ -1,54 +1,65 @@
 ---
-title: Betalningsavstämning
-description: Importera bankgiro-utdrag och matcha inbetalningar mot dina hyresaviseringar.
+title: Inbetalningar
+description: Matcha bank- och filinbetalningar mot hyresaviseringar innan bokföring.
 ---
 
-# Betalningsavstämning
+# Inbetalningar
 
-Betalningsavstämning låter dig importera bankgiro-utdrag som CSV och automatiskt matcha inbetalningar mot dina hyresaviseringar via OCR-nummer. Du får snabbt överblick över vad som har betalats och vad som fortfarande är obetalt.
+På sidan **Inbetalningar** (under Ekonomi i huvudmenyn) matchar du inbetalningar mot hyresaviseringar. Inbetalningarna kommer antingen direkt från bankkontot via [Bankkoppling](/installningar/integrationer) eller från ett bankgiro-utdrag som du importerar som CSV. Matchade inbetalningar uppdaterar aviseringens betalningsstatus och skapar ett betalningsverifikat för bokföringen.
 
 <Note>
-Betalningsavstämning är en modul som måste vara aktiverad för din organisation. Läs mer på sidan om [moduler](/installningar/moduler) om du inte ser den i appen.
+Inbetalningar är en modul som måste vara aktiverad för din organisation. Läs mer på sidan om [moduler](/installningar/moduler) om du inte ser den i appen.
 </Note>
 
-## Importera bankgiro-utdrag
+## Hämta inbetalningar
 
-1. Gå till **Betalningsavstämning** i huvudmenyn (under Ekonomi).
-2. Klicka på **Importera CSV** uppe till höger.
-3. Välj den CSV-fil du har laddat ner från din bank.
-4. Tenovo läser av filen och försöker matcha varje rad mot en befintlig avisering.
+Det finns två sätt att få in inbetalningar:
 
-<Tip>
-Tenovo stödjer CSV-utfiler från SEB, Swedbank, Handelsbanken och Nordea. Filen ska innehålla kolumner för datum, belopp, OCR/referens och avsändare.
-</Tip>
+- **Bankkoppling** – om organisationen har kopplat [Bankkoppling (Enable Banking)](/installningar/integrationer) hämtas bokförda inbetalningar automatiskt flera gånger om dagen. Knappen **Hämta från bank nu** uppe till höger kör en hämtning direkt, och texten under visar när senaste hämtningen gjordes. Om Bankkoppling är tillgänglig men inte kopplad visas länken **Koppla bankkonto för automatisk hämtning →** som leder till [Inställningar > Integrationer](/installningar/integrationer).
+- **CSV-import** – klicka på **Importera CSV** och välj ett bankgiro-utdrag från din bank. Filen förhandsgranskas i dialogen innan du importerar. Tenovo stödjer CSV-utfiler från SEB, Swedbank, Handelsbanken och Nordea – filen ska innehålla datum, belopp, OCR/referens och avsändare. Samma fil kan importeras flera gånger; dubbletter hoppas över automatiskt.
 
-## Statistik
+Nya inbetalningar matchas automatiskt mot aviseringar där OCR-referensen stämmer exakt och beloppet täcker hela restbeloppet. Allt annat läggs under **Att granska** för manuell hantering.
 
-Överst på sidan visas tre siffror:
+<Note>
+Om bankmedgivandet har löpt ut (gäller cirka 90 dagar) visas en varningsbanner högst upp. Klicka på **Logga in igen** för att auktorisera på nytt och återuppta hämtningen.
+</Note>
 
-- **Obetalda aviseringar** – antal aviseringar som ännu inte är markerade som betalda
-- **Matchade betalningar** – antal inbetalningar som automatiskt har kopplats till en avisering
-- **Omatchade betalningar** – antal inbetalningar som inte kunde kopplas automatiskt
+## Överblick
 
-## Hantera omatchade betalningar
+Tre nyckeltal visas högst upp:
 
-Inbetalningar som inte kunde matchas automatiskt listas i tabellen **Omatchade inbetalningar**. För varje rad ser du datum, avsändare, OCR/ref, belopp, status och en åtgärdsknapp.
+- **Att granska** – inbetalningar som ännu inte har matchats eller avfärdats
+- **Redo att bokföra** – matchade betalningsverifikat som väntar på bokföring
+- **Obetalda aviseringar** – aviseringar som ännu inte är markerade som betalda
 
-För att matcha en omatchad betalning manuellt:
+## Att granska
 
-1. Klicka på **Matcha** på raden.
-2. Välj den avisering som betalningen ska kopplas till.
-3. Bekräfta.
+Under fliken **Att granska** listas inbetalningar som inte matchats automatiskt. Varje rad visar datum, avsändare, källa (**Bank**, **CSV**, **Kivra** eller **Manuell**) och belopp. Kolumnen **Förslag** visar den avisering Tenovo tror att inbetalningen hör till, med en motivering – till exempel *OCR-träff*, *Namnträff* eller *Exakt belopp*.
 
-Täcker betalningen hela restbeloppet markeras aviseringen som betald – annars får den statusen **Delbetald**. Betalningen försvinner från listan över omatchade.
+- **Matcha** – bekräftar förslaget direkt
+- **Välj annan…** / **Matcha…** – öppnar dialogen **Matcha inbetalning** där du söker och väljer bland öppna aviseringar
+- **Ej hyra** – i åtgärdsmenyn; avfärdar inbetalningen om den inte är en hyresinbetalning (kan ångras direkt i meddelandet eller återställas under fliken **Avfärdade**)
+
+Täcker betalningen hela restbeloppet markeras aviseringen som betald – annars får den statusen **Delbetald**. Varje matchning skapar ett betalningsverifikat.
+
+## Matchade
+
+Under fliken **Matchade** ser du kopplade inbetalningar med länk till aviseringen, matchningstyp (**Automatisk (OCR)** eller **Manuell**) och bokföringsstatus. Importerade inbetalningar kan kopplas loss med **Koppla loss** så länge verifikatet inte är bokfört – inbetalningen hamnar då tillbaka under **Att granska**.
+
+## Avfärdade
+
+Under fliken **Avfärdade** ligger inbetalningar som markerats som *Ej hyra*. Här kan du klicka på **Återställ** för att flytta tillbaka en inbetalning till **Att granska**.
 
 ## När matchningen är klar
 
-När alla inbetalningar är matchade är dina aviseringar uppdaterade med rätt betalningsstatus. Du kan följa upp förfallna aviseringar och skicka påminnelser direkt från [Hyresaviseringar](/hyror/oversikt).
+När alla inbetalningar är matchade visas ett kort med **Alla inbetalningar är matchade** och antalet betalningsverifikat som väntar på granskning och SIE-export. Knappen **Granska i Bokföring** tar dig direkt till [Bokföring](/bokforing) där verifikaten granskas och exporteras.
 
 <CardGroup>
   <Card title="Hyresaviseringar" icon="banknote" href="/hyror/oversikt">
     Översikt över aviseringar och betalningsstatus.
+  </Card>
+  <Card title="Integrationer" icon="puzzle" href="/installningar/integrationer">
+    Koppla Bankkoppling för automatisk hämtning av inbetalningar.
   </Card>
   <Card title="Bokföring" icon="book" href="/installningar/bokforing">
     Ställ in BAS-konton så att verifikat skapas automatiskt.
