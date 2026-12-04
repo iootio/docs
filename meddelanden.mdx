@@ -1,53 +1,100 @@
 ---
 title: Meddelanden
-description: Skicka meddelanden till hyresgäster via e-post – meddelandet sparas även i hyresgästportalen.
+description: Ta emot meddelanden från hyresgäster och skicka e-post eller portalutskick.
 ---
 
 # Meddelanden
 
-Under **Meddelanden** skickar du utskick till hyresgäster direkt från Tenovo – till exempel information om hyresjusteringar, planerat underhåll eller viktiga datum. Meddelandet skickas via e-post till de hyresgäster som har en e-postadress registrerad och sparas dessutom i hyresgästportalen, så att alla mottagare kan läsa det under **Kontakt** i portalen.
+Under **Meddelanden** samlas organisationens utskick och konversationer med hyresgäster. Du kan svara på inkomna portalmeddelanden, följa upp tidigare utskick och skicka nya meddelanden till en eller flera hyresgäster.
 
-## Skicka ett meddelande
+Meddelandefunktionen kräver behörighet att läsa meddelanden. För att skicka nya meddelanden eller svara krävs dessutom behörighet att hantera meddelanden – med bara läsbehörighet visas konversationerna men inte svarsfältet eller knappen **Nytt meddelande**.
 
-1. Gå till **Meddelanden** i huvudmenyn.
-2. Välj mottagare med de tre alternativen högst upp i avsnittet **Nytt meddelande**:
-   - **Alla hyresgäster** – alla hyresgäster med ett aktivt kontrakt (antalet visas på valet)
-   - **Fastigheter** – bocka i en eller flera fastigheter; antalet hyresgäster per fastighet visas i listan
-   - **Enskilda** – sök fram och bocka i enskilda hyresgäster
-3. Kontrollera mottagarlistan som visas under valet. Hyresgäster utan e-postadress markeras med en varningsikon – de ser meddelandet i portalen i stället.
-4. Fyll i **Ämne** och **Meddelande**. Varje hyresgäst får meddelandet med personlig hälsning; nytt stycke skapas med en tom rad.
-5. Klicka på **Skicka till N mottagare** och bekräfta i dialogen.
+## Arbetsytan
 
-<Warning>
-Ett skickat meddelande kan inte ångras eller dras tillbaka. Kontrollera mottagare och text innan du skickar.
-</Warning>
+Sidan är uppdelad i tre delar:
+
+1. **Mappar** till vänster
+2. **Meddelandelistan** i mitten
+3. **Läspanelen** till höger, där den valda konversationen eller det valda utskicket visas
+
+På mindre skärmar visas listan och läspanelen efter varandra, med en tillbakaknapp för att återgå till listan.
+
+### Mappar
+
+- **Inkorg** – konversationer som innehåller minst ett inkommande meddelande från en hyresgäst. En orange räknare visar hur många konversationer som **väntar på svar**.
+- **Skickat** – tidigare utskick med ämne, innehåll och mottagarlista.
+- **Alla konversationer** – alla konversationer, oavsett om de väntar på svar eller inte.
+
+I Inkorgen kan du växla mellan **Alla** och **Väntar på svar**. En konversation markeras som väntande när det senaste meddelandet kom från hyresgästen.
+
+### Sökning och kanalfilter
+
+Sökfältet ovanför listan söker i hyresgästens namn, ämne, hyresobjekt och meddelandetext. Du kan också filtrera på kanal:
+
+- **Alla kanaler**
+- **Portal**
+- **E-post**
+- **Telefon**
+- **Möte**
+
+Kanalfiltret påverkar både konversationslistan och utskickslistan. Filtren rensas med **Rensa filter** när inga träffar visas.
+
+## Konversationer
+
+Välj en konversation för att öppna den i läspanelen. Panelen visar:
+
+- ämne eller titel
+- hyresgästens namn, med länk till hyresgästens detaljsida
+- hyresobjekt och fastighet när uppgifterna finns
+- antal meddelanden i konversationen
+- meddelandena i tidsordning, grupperade per dag
+- kanal för varje meddelande
+- leverans- eller läsinformation när den finns, till exempel **Läst i portalen**
+
+Inkommande meddelanden visas till vänster och utgående meddelanden till höger. Om hyresgästen inte kan nås längre – till exempel för att personen saknar aktivt eller uppsagt kontrakt – förklaras det i stället för svarsfältet.
+
+## Svara i en konversation
+
+1. Öppna konversationen.
+2. Skriv svaret i fältet längst ned.
+3. Klicka på **Skicka svar** eller tryck **Ctrl/⌘ + Enter**.
+4. Bekräfta utskicket i dialogen.
+
+Svar i konversationer visas i hyresgästportalen. De skickas inte som e-post. Ett påbörjat svar finns kvar när du växlar till en annan konversation och sedan tillbaka på samma sida.
+
+## Skicka ett nytt meddelande
+
+1. Klicka på **Nytt meddelande** högst upp.
+2. Lägg till mottagare i fältet **Mottagare**. Du kan kombinera:
+   - **Alla hyresgäster** – alla hyresgäster med aktivt, kommande eller uppsagt kontrakt i organisationen
+   - **Fastigheter** – alla hyresgäster i en vald fastighet
+   - **Hyresgäster** – enskilda kontraktspartners
+3. Granska den upplösta mottagarlistan. Gruppval expanderas till de faktiska mottagarna så att du kan kontrollera exakt vilka som nås.
+4. Fyll i **Ämne** och **Meddelande**. En tom rad i meddelandefältet skapar ett nytt stycke.
+5. Klicka på **Skicka** eller **Skicka till X mottagare**.
+6. Bekräfta utskicket i dialogen. Utskick går inte att ångra.
+
+Mottagare utan e-postadress markeras med en varning. Meddelandet skickas via e-post till mottagare som har e-post, och publiceras samtidigt i hyresgästportalen. Mottagare utan e-post ser meddelandet bara i portalen. Om en e-post inte kan levereras finns meddelandet ändå kvar i portalen.
+
+<Note>
+Endast hyresgäster med aktivt, kommande eller uppsagt kontrakt kan väljas som mottagare. Väljs **Alla hyresgäster** tas andra mottagarval bort, eftersom gruppen redan omfattar samtliga mottagare.
+</Note>
 
 <Tip>
-Du kan förifylla mottagarlistan från hyresgästlistan: markera hyresgäster under **Hyresgäster** och klicka på **Meddelande** i verktygsfältet – du hamnar på Meddelanden med de valda hyresgästerna ikryssade under **Enskilda**. Bara hyresgäster med ett aktivt eller kommande avtal kan nås.
+Du kan förifylla mottagarlistan från hyresgästregistret: markera hyresgäster under **Hyresgäster** och klicka på **Meddelande** i verktygsfältet. Meddelandedialogen öppnas med de valda hyresgästerna som mottagare.
 </Tip>
-
-## Så levereras meddelandet
-
-- **E-post** – hyresgäster med registrerad e-postadress får meddelandet som ett e-postmeddelande med ditt ämne. Avsändare är den juridiska person som står på hyresgästens avtal, och svar går till den juridiska personens e-postadress.
-- **Portalen** – meddelandet sparas alltid i hyresgästens konversation under **Kontakt** i [hyresgästportalen](/hyresgastportalen/oversikt). Hyresgäster utan e-postadress, eller där e-postutskicket misslyckades, ser meddelandet bara där.
-
-En hyresgäst som står på flera avtal får bara ett meddelande per utskick.
 
 ## Tidigare utskick
 
-Under **Tidigare utskick** ser du historiken över skickade meddelanden. Varje utskick visar ämne, tidpunkt och antal mottagare, samt fördelningen mellan e-post och portalen. Klicka på ett utskick för att se varje mottagare och leveranssätt (**E-post** eller **Portal**).
+Mappen **Skickat** visar tidigare utskick. Välj ett utskick för att se:
 
-<Note>
-Meddelanden kräver behörigheten att hantera kommunikation i organisationen. Medlemmar utan behörighet ser historiken men kan inte skriva nya utskick.
-</Note>
+- ämne och meddelandeinnehåll
+- när utskicket skickades
+- mottagarlistan med länkar till respektive hyresgäst
+- antal mottagare
 
-## Snabbstart
+Du kan filtrera mottagarlistan inom utskicket. Klicka på **Använd igen** för att öppna **Nytt meddelande** med samma ämne, innehåll och mottagare förifyllda. Du kan justera mottagare och text innan det nya utskicket skickas.
 
-<CardGroup>
-  <Card title="Hyresgästportalen" icon="door-open" href="/hyresgastportalen/oversikt">
-    Se hur meddelandet ser ut för hyresgästen under Kontakt.
-  </Card>
-  <Card title="E-postmeddelanden" icon="mail" href="/e-postmeddelanden">
-    Översikt över alla e-postmeddelanden Tenovo skickar.
-  </Card>
-</CardGroup>
+## Meddelanden från hyresgästportalen
+
+Hyresgäster kan skicka meddelanden från portalens avdelning för meddelanden. Inkommande meddelanden hamnar i organisationens inkorg och kan besvaras i samma konversation. Läs mer på sidan om [hyresgästportalen](/hyresgastportalen/oversikt).

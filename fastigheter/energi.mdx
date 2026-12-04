@@ -1,59 +1,58 @@
 ---
 title: Energi
-description: Förbrukningsöversikt, mätare, solpanelsproduktion och förbrukning per hyresobjekt.
+description: Förbrukningsöversikt, mätare, solpanelsproduktion och energideklarationer.
 ---
 
 # Energi
 
-Tenovo hämtar förbrukningsdata och solpanelsproduktion från dina integrationer och visar det direkt på fastigheten och hyresobjekten. Det gör att du kan följa förbrukning över tid, upptäcka anomalier och fakturera hyresgäster för individuell el.
+Tenovo hämtar förbrukningsdata och solpanelsproduktion från integrationerna och visar dem direkt på fastigheten och hyresobjekten. Det gör att du kan följa förbrukning över tid, upptäcka anomalier och fakturera hyresgäster för individuell el.
 
 ## Förutsättningar
 
-För att se förbrukningsdata behöver du ha [Nordic Propeye](/installningar/integrationer)-integrationen kopplad. Nordic Propeye hämtar mätare och avläsningar för el, vatten och värme. För solpanelsproduktion behövs [FusionSolar](/installningar/integrationer), och för driftdata från NIBE-värmepumpar behövs [myUplink](/installningar/integrationer).
+För att se förbrukningsdata behöver du ha [Nordic Propeye](/installningar/integrationer)-integrationen kopplad. Nordic Propeye hämtar mätare och avläsningar för el, vatten och värme. För solpanelsproduktion behövs [FusionSolar](/installningar/integrationer).
 
-Om ingen energiintegration är kopplad visas ett tomt tillstånd på fliken **Energi** med två knappar: **Lägg till integration** (tar dig till Inställningar → Integrationer) och **Ladda upp faktura** (låter dig ladda upp en energifaktura för manuell hantering).
+Om ingen energiintegration är kopplad visas ett tomt tillstånd på fliken **Energi** med två knappar: **Lägg till integration** (tar dig till Inställningar → Integrationer) och **Ladda upp faktura** (låter dig ladda upp en energifaktura för analys).
 
 ## Fliken Energi på fastigheten
 
-På fastighetens detaljsida finns fliken **Energi**, som visar en förbrukningsöversikt för hela fastigheten. Fliken är uppdelad i fem undervyer som du växlar mellan med segmenterade knappar högst upp:
+På fastighetens detaljsida finns fliken **Energi**, uppdelad i fyra undervyer som du växlar mellan med segmenterade knappar högst upp:
 
-- **Förbrukning** – förbrukning per mätartyp (el, vatten, värme) över tid, med KPI-kort, diagram och anomalier
-- **Produktion** – solpanelsproduktion från FusionSolar (visas när integrationen är kopplad)
-- **Netto** – produktion ställd mot förbrukning, så att du kan se nettoflödet över tid
-- **Värmesystem** – driftdata från NIBE-värmepumpar via myUplink: framledningstemperaturer, kompressordrift och kurvavvikelser per värmesystem. Välj tidsfönstret **24 timmar** eller **7 dagar**. Kräver att [myUplink](/installningar/integrationer) är kopplat och att värmesystemen är mappade till fastigheten.
-- **Energideklaration** – värden extraherade från uppladdade energideklarationer, till exempel energiklass och primärenergital. Om ingen deklaration har analyserats visas ett tomt tillstånd med uppmaning att ladda upp en.
+- **Förbrukning** – förbrukning över tid, med nyckeltal, diagram, värmekarta och anomalier
+- **Produktion** – solpanelsproduktion från FusionSolar, när integrationen är kopplad
+- **Netto** – produktion ställd mot förbrukning, så att du kan se nettoflödet över tid. Netto är en fastighetsövergripande vy och visas inte när du har markerat en enskild byggnad, våning eller enhet.
+- **Energideklaration** – deklarationer och värden extraherade från uppladdade energideklarationer, till exempel energiklass och primärenergital
 
-### Granularitet
+Vilka undervyer som visas beror på området i trädet. För en våning eller ett hyresobjekt är bara **Förbrukning** relevant. För en byggnad visas **Förbrukning**, **Produktion** och **Energideklaration**.
 
-Välj tidsperiod med knapparna: **Timme**, **Dag**, **Vecka**, **Månad** eller **År**.
+<Note>
+Driftdata från NIBE-värmepumpar ligger inte längre under Energi. De visas på den separata fliken [Klimat](/fastigheter/klimat).
+</Note>
 
-### KPI-kort
+## Tidsperiod och diagramupplösning
+
+Den övergripande tidsramen väljer du i arbetsytans **Tidsperiod**-axel – till exempel den här månaden, senaste 12 månaderna, ett kalenderår eller ett eget datumintervall. Samma val påverkar energidiagram, faktureringshistorik och de tidsstämplade registren på fastigheten.
+
+I tidsseriediagrammet väljer du sedan upplösning lokalt för diagrammet: **Timme**, **Dag**, **Vecka**, **Månad** eller **År**, beroende på vad som passar den valda tidsramen. Upplösningen ändrar bara hur datan grupperas – den ändrar inte själva tidsfönstret.
+
+Klicka på en punkt eller stapel i tidsserien för att zooma in i den perioden på en finare nivå. Använd **Tillbaka** för att gå upp igen.
+
+## Förbrukning
+
+Förbrukningsvyn visar:
 
 - **Total förbrukning** – i kWh för vald period
-- **Beräknad kostnad** – uppskattad kostnad baserat på snittpris per kWh
 - **Mätare** – antal kopplade mätare
 - **Anomalier** – antal upptäckta förbrukningsanomalier
+- **Tidsserie** – förbrukning över tid med drill-down
+- **Värmekarta** – förbrukning per dag och timme
+- **Anomalier** – oväntat hög eller låg förbrukning jämfört med normalt
+- **Fakturerad förbrukning** – historiska faktureringsperioder med totaler och belopp, samt nedbrytning per hyresobjekt när underlag finns
 
-Förbrukningen visas per mätartyp (el, vatten, värme) så att du kan följa varje förbrukningsslag separat.
-
-### Diagram
-
-- **Tidsserie** – förbrukning över tid. Klicka på en punkt för att drill-down till en mer detaljerad period, och använd **Tillbaka** för att gå upp igen.
-- **Per hyresobjekt** – stapeldiagram som visar förbrukning per enhet.
-- **Värmekarta** – visualiserar förbrukning per dag och timme.
-
-### Anomalier
-
-En lista över förbrukningsanomalier – till exempel oväntat hög eller låg förbrukning jämfört med normalt.
-
-### Faktureringshistorik
-
-- **Faktureringshistorik** – historiska faktureringsperioder med total förbrukning och belopp
-- **Fakturerat per hyresobjekt** – nedbrytning av fakturerad förbrukning per enhet
+Förbrukning per hyresobjekt visualiseras dessutom i **Enhetskartan** på fliken Energi, där objekten färgas efter förbrukning.
 
 ## Elförbrukning på hyresobjektet
 
-Markera ett hyresobjekt i områdesträdet och öppna fliken **Energi** – fliken visar då förbrukningen för just den enheten. Samma vy når du via [Enhetskartan eller hyresobjektsregistret](/fastigheter/hyresobjekt).
+Markera ett hyresobjekt i områdesträdet och öppna fliken **Energi** – fliken visar då förbrukningen för just den enheten. Samma vy når du via [Enhetskartan eller hyresobjektens översikt](/fastigheter/hyresobjekt).
 
 ### Koppla en mätare
 
@@ -64,12 +63,7 @@ Om ingen mätare är kopplad visas ett tomt tillstånd med knappen **Lägg till 
 3. Sök bland okopplade mätare (sök på namn, externt ID eller mätartyp).
 4. Välj en mätare och klicka på **Koppla**.
 
-När mätaren är kopplad visas:
-
-- **Aktuell mätarställning** – senaste avläsning med värde, enhet och tidsstämpel
-- **KPI-kort** – total förbrukning, beräknad kostnad och anomalier
-- **Tidsserie** och **värmekarta** med drill-down
-- **Faktureringshistorik** – senast fakturerad period markeras, med expanderbar historik
+När mätaren är kopplad visas aktuell mätarställning, förbrukningsdiagram, värmekarta, anomalier och faktureringshistorik för objektet.
 
 ## El-IMD (individuell mätning och debitering)
 
@@ -77,8 +71,13 @@ För aktiva hyreskontrakt kan du aktivera IMD för el direkt på avtalets detalj
 
 ## Solpanelsproduktion
 
-Solpanelsproduktion från Huawei FusionSolar visas som en del av fliken **Energi** på fastighetens detaljsida. Välj undervyn **Produktion** (eller **Netto**) för att se produktionsdata, och **Netto** för att se produktion ställd mot förbrukning. Kräver att [FusionSolar](/installningar/integrationer)-integrationen är kopplad.
+Solpanelsproduktion från Huawei FusionSolar visas under undervyn **Produktion**. Produktionen kan mappas både till fastighet och till en specifik byggnad, så att byggnadens egen Energi-vy visar rätt anläggning. Välj **Netto** för att se produktion ställd mot förbrukning på fastighetsnivå.
 
-<Card title="Integrationer" icon="puzzle" href="/installningar/integrationer">
-  Läs mer om hur du kopplar Nordic Propeye och FusionSolar.
-</Card>
+<CardGroup>
+  <Card title="Klimat & värmesystem" icon="fire" href="/fastigheter/klimat">
+    Följ driftdata från NIBE-värmepumpar.
+  </Card>
+  <Card title="Integrationer" icon="puzzle" href="/installningar/integrationer">
+    Läs mer om hur du kopplar Nordic Propeye och FusionSolar.
+  </Card>
+</CardGroup>

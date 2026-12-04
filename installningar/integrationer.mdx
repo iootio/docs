@@ -47,7 +47,7 @@ Hämtar aktuell väderdata och 10-dygnsprognoser från SMHIs öppna data-API. V�
 
 ### Fortnox
 
-Fortnox-integrationen skickar obokförda verifikat till Fortnox som verifikationer – automatiskt varje timme eller manuellt med **Synka till Fortnox** från [Bokföring](/bokforing). Överföringen går åt ett håll: Tenovo läser inte tillbaka betalningar eller fakturor från Fortnox. Integrationen är under utveckling och aktiveras per organisation via en funktionsflagga – om den är aktiverad för din organisation ser du Fortnox under tillgängliga integrationer och kan koppla den med **Koppla**.
+Fortnox-integrationen skickar obokförda verifikat till Fortnox som verifikationer. Synkroniseringen är manuell: starta den med **Synka till Fortnox** på sidan [Bokföring](/bokforing), antingen för alla obokförda verifikat eller för de verifikat du markerat i listan. Överföringen går åt ett håll: Tenovo läser inte tillbaka betalningar eller fakturor från Fortnox. Integrationen är under utveckling och aktiveras per organisation via en funktionsflagga – om den är aktiverad för organisationen ser du Fortnox under tillgängliga integrationer och kan koppla den med **Koppla**.
 
 När Fortnox är kopplat kan du klicka på **Konfigurera** för att se synkstatistik eller koppla bort integrationen.
 
@@ -104,20 +104,21 @@ När Kivra är kopplat kan hyresgäster välja Kivra som aviseringskanal i sina 
 
 ### FusionSolar
 
-Hämtar solpanelsproduktion från Huawei FusionSolar och visar den under fliken **Energi** på fastighetens detaljsida. Välj undervyn **Produktion** för att se produktionsdata, och **Netto** för att se produktion ställd mot förbrukning.
+Hämtar solpanelsproduktion från Huawei FusionSolar och visar den under fliken **Energi** på fastighetens detaljsida. Välj undervyn **Produktion** för att se produktionsdata, och **Netto** för att se produktion ställd mot förbrukning. I konfigurationen mappar du varje anläggning till en fastighet och kan dessutom välja en specifik byggnad, så att produktionen hamnar i rätt omfång i fastighetsarbetsytan.
 
 **Koppla FusionSolar:**
 
 1. Gå till **Inställningar > Integrationer**.
 2. Leta upp **FusionSolar** under tillgängliga integrationer.
 3. Klicka på **Koppla**.
-4. Ange inloggningsuppgifterna för ditt FusionSolar-konto.
+4. Ange inloggningsuppgifterna för FusionSolar-kontot.
+5. Mappa varje solcellsanläggning till rätt fastighet, och välj byggnad när anläggningen betjänar en specifik byggnad.
 
-När FusionSolar är frånkopplat men historisk data finns bevarad visas statusen "Frånkopplad — historik bevarad". Läs mer på sidan om [energi](/fastigheter/energi).
+När FusionSolar är kopplat klickar du på **Konfigurera** för att mappa varje solcellsanläggning till rätt fastighet och välja byggnad när anläggningen betjänar en specifik byggnad. Om integrationen är frånkopplad men historisk data finns bevarad visas statusen "Frånkopplad — historik bevarad". Läs mer på sidan om [energi](/fastigheter/energi).
 
 ### myUplink (NIBE)
 
-Hämtar driftdata från NIBE-värmepumpar via myUplink – temperaturer, kompressordrift och avvikelser per fastighet. Värmesystemen visas under undervyn **Värmesystem** på fastighetens flik **Energi**. Läs mer på sidan om [energi](/fastigheter/energi).
+Hämtar driftdata från NIBE-värmepumpar via myUplink – temperaturer, kompressordrift och avvikelser per fastighet. Värmesystemen visas på fastighetens flik **Klimat**. Läs mer på sidan om [klimat och värmesystem](/fastigheter/klimat).
 
 **Koppla myUplink:**
 
@@ -125,9 +126,9 @@ Hämtar driftdata från NIBE-värmepumpar via myUplink – temperaturer, kompres
 2. Gå till **Inställningar > Integrationer**.
 3. Leta upp **myUplink (NIBE)** under tillgängliga integrationer och klicka på **Koppla**.
 4. Ange **Klient-ID** och **Klienthemlighet** – Tenovo verifierar uppgifterna och hämtar värmepumparna på kontot.
-5. Mappa varje värmesystem till rätt fastighet i steget **Koppla värmesystem**.
+5. Mappa varje värmesystem till rätt fastighet i steget **Koppla värmesystem**. För fastigheter med flera byggnader kan du dessutom välja vilken byggnad värmesystemet betjänar.
 
-När myUplink är kopplat kan du klicka på **Konfigurera** för att synka manuellt, ändra fastighetsmappningen eller koppla bort integrationen. Om klientuppgifterna löper ut visas integrationen som utgången – ange nya uppgifter för att återuppta synkroniseringen. Vid frånkoppling bevaras mäthistoriken med statusen "Frånkopplad — historik bevarad" tills du väljer att återansluta eller radera uppgifterna permanent.
+När myUplink är kopplat kan du klicka på **Konfigurera** för att synka manuellt, ändra fastighets- och byggnadsmappningen eller koppla bort integrationen. Om klientuppgifterna löper ut visas integrationen som utgången – ange nya uppgifter för att återuppta synkroniseringen. Vid frånkoppling bevaras mäthistoriken med statusen "Frånkopplad — historik bevarad" tills du väljer att återansluta eller radera uppgifterna permanent.
 
 ## Kalendersynkronisering
 

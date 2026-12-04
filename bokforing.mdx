@@ -1,103 +1,114 @@
 ---
 title: Bokföring
-description: Se alla verifikat som Tenovo skapar från aviseringar och betalningar, sök bland dem och exportera till SIE.
+description: Se verifikat från aviseringar och betalningar, exportera till SIE och synka till Fortnox.
 ---
 
 # Bokföring
 
-Under **Bokföring** i huvudmenyn (avsnittet Ekonomi) ser du alla verifikat som Tenovo skapar automatiskt när aviseringar skickas och betalningar registreras. Här kan du granska verifikaten, följa upp dem mot sina källor och exportera allt till en SIE-fil för ditt bokföringssystem.
+Under **Bokföring** i huvudmenyn (avsnittet Ekonomi) ser du verifikat som Tenovo skapar automatiskt när aviseringar skickas och betalningar registreras. Här kan du granska konteringarna, exportera SIE-filer, synka verifikat till Fortnox och hålla ordning på vad som har bokförts externt.
 
-Detta är den operativa vyn över verifikat. Själva inställningarna — vilka BAS-konton som ska användas, verifikatserier och periodisering — görs under [Inställningar → Bokföring](/installningar/bokforing).
-
-<Note>
-Bokföring är en modul som måste vara aktiverad för din organisation. Läs mer på sidan om [moduler](/installningar/moduler) om du inte ser fliken i appen.
-</Note>
+Detta är den operativa vyn över verifikat. Inställningarna för kontomappningar görs under [Inställningar → Bokföring](/installningar/bokforing), medan verifikatserier, periodisering och bolagsspecifika undantag hanteras per juridisk person.
 
 <Note>
-För att verifikaten ska få rätt konton måste du först ställa in [Bokföringsinställningar](/installningar/bokforing) med dina BAS-konton.
+Bokföring är en modul som måste vara aktiverad för organisationen. Läs mer på sidan om [moduler](/installningar/moduler) om du inte ser fliken i appen.
 </Note>
 
 ## Verifikatslistan
 
 Sidan har två vyer som du växlar mellan högst upp:
 
-- **Per avisering** (standardvyn) — verifikaten är grupperade under respektive avisering. Varje aviseringsrad visar hyresgäst, aviseringsperiod, OCR-nummer, aviseringens status, belopp och antal verifikat. Klicka på en avisering för att fälla ut dess verifikat, och öppna aviseringen via länken **Gå till avisering**. Verifikat som inte hör till någon avisering samlas under **Övriga verifikat** längst ner.
-- **Alla verifikat** — en platt lista över alla verifikat i organisationen.
+- **Per avisering** – verifikaten grupperas under respektive avisering. Varje aviseringsrad visar hyresgäst, aviseringsperiod, OCR-nummer, aviseringens status, belopp och antal verifikat. Klicka på en avisering för att fälla ut verifikaten, och öppna källan via **Gå till avisering**. Verifikat utan aviseringskoppling samlas under **Övriga verifikat**.
+- **Alla verifikat** – en platt lista över samtliga verifikat. Här kan du markera flera verifikat med kryssrutor för bulkåtgärder och export.
 
-I listvyn visar varje verifikatsrad:
+Varje verifikatsrad visar beskrivning, status, datum, totalbelopp och antal konteringsrader. Klicka på raden för att se konteringarna med konto, kontobenämning, debet och kredit.
 
-- **Beskrivning** — vad verifikatet gäller
-- **Status** — **Ej bokförd**, **Exporterad** (skickad till externt system som Fortnox) eller **Bokförd externt**
-- **Datum** — när verifikatet skapades
-- **Belopp** — verifikatets total
-- **Antal rader** — antal konteringsrader
+### Statusar
 
-Klicka på en rad för att fälla ut detaljerna och se konteringsraderna: konto, benämning, debet och kredit.
+Ett verifikat har statusen:
+
+- **Ej bokförd** – verifikatet finns i Tenovo men är inte markerat som överfört till ett externt bokföringssystem.
+- **Bokförd externt** – verifikatet har markerats som överfört, eller har bokförts i Fortnox.
+
+Det finns ingen separat status **Exporterad**. En SIE-export ändrar inte statusen automatiskt – efter exporten kan du i stället välja **Markera som bokförda** i bekräftelsen. Verifikat som har bokförts i Fortnox visar dessutom Fortnox-verifikatnumret och en länk till Fortnox när sådan finns.
 
 ## Typer av verifikat
 
-Tenovo skapar ett verifikat automatiskt när något av följande händer:
+Tenovo skapar verifikat automatiskt när något av följande händer:
 
-- **Avisering skickad** — när en hyresavisering skickas till en hyresgäst
-- **Betalning mottagen** — när en betalning registreras på en avisering
-- **Påminnelseavgift** — när en påminnelseavgift läggs på en avisering
-- **Dröjsmålsränta** — när dröjsmålsränta läggs på en avisering
-- **Periodisering** — när intäkt periodiseras enligt inställd periodiseringsmetod
+- **Avisering skickad** – en hyresavisering skickas till en hyresgäst
+- **Betalning mottagen** – en betalning registreras på en avisering
+- **Påminnelseavgift** – en påminnelseavgift läggs på en avisering
+- **Dröjsmålsränta** – dröjsmålsränta läggs på en avisering
+- **Periodisering** – intäkten periodiseras enligt den juridiska personens inställningar
 
-Verifikatet får en verifikatsserie enligt inställningarna och raderna bokförs mot de BAS-konton du har mappat. Filtrera på typ med rullgardinsmenyn **Alla typer**.
-
-## Spåra ett verifikat till källan
-
-För verifikat som kommer från en avisering visas en länk **Gå till avisering** när du fäller ut raden. Klicka på den för att öppna motsvarande avisering.
-
-Om verifikatet har skickats vidare till ett externt system (till exempel Fortnox) visas det externa verifikatnumret och en länk för att öppna det i det externa systemet.
+Filtrera på typ med rullgardinsmenyn **Alla typer**.
 
 ## Filtrera och sortera
 
-Längst upp på sidan finns ett filterfält med:
+Filterfältet högst upp innehåller:
 
-- **Sök** — sök på beskrivning, kontonummer eller kontobenämning
-- **Typ** — visa alla typer eller en specifik typ (Avisering skickad, Betalning mottagen, Påminnelseavgift, Dröjsmålsränta)
-- **Status** — visa **Ej bokförda** eller **Bokförda externt**
-- **Sortering** — datum (nyast eller äldst först) eller belopp (störst eller minst först)
+- **Sök** – beskrivning, kontonummer eller kontobenämning
+- **Typ** – avisering skickad, betalning mottagen, periodisering, påminnelseavgift eller dröjsmålsränta
+- **Status** – **Att bokföra** är standard och visar ej bokförda verifikat; välj **Bokförda externt** eller **Alla statusar** för andra urval
+- **Sortering** – datum eller belopp, stigande eller fallande
+
+Filtervalet styr inte bara listan utan även vilka verifikat som ingår i en SIE-export när inget urval är markerat.
 
 ## Markera som bokförd externt
 
-Om du för över verifikaten till ditt bokföringssystem manuellt — till exempel via [SIE-export](#exportera-sie) — kan du markera dem som bokförda för att hålla ordning på vad som är överfört. Administratörer kan markera verifikat på flera sätt:
+Om verifikat förs över manuellt, till exempel genom en SIE-export, kan administratörer markera dem som bokförda:
 
-- **Per verifikat** — knappen på den utfällda verifikatsraden
-- **Per avisering eller grupp** — **Markera alla som bokförda** under respektive avisering eller **Övriga verifikat**
-- **I bulk** — markera flera verifikat med kryssrutorna och välj **Markera N som bokförda**
+- per verifikat på den utfällda raden
+- per avisering eller grupp med **Markera alla som bokförda**
+- i bulk genom att markera flera rader och välja **Markera N som bokförda**
 
-Ett markerat verifikat får statusen **Bokförd externt** tillsammans med datumet det markerades, och filtreras bort när du visar **Ej bokförda**. Du kan alltid backa med **Markera som ej bokförd** om ett verifikat markerats av misstag. När alla verifikat i listan är markerade visas ett tomt tillstånd som berättar att allt är bokfört externt.
+Ett markerat verifikat får statusen **Bokförd externt** med datum för markeringen. Använd **Markera som ej bokförd** om markeringen gjordes av misstag. För verifikat som redan är bokförda i Fortnox kan den lokala markeringen inte ångras, eftersom verifikationen i Fortnox inte återkallas från Tenovo.
+
+## Skapa om verifikat
+
+Om kontomappningar eller periodiseringsinställningar har ändrats kan du skapa om verifikat som ännu inte är bokförda externt. Tenovo bygger då om verifikatet mot aktuella inställningar. Redan bokförda verifikat ligger fast och påverkas inte.
+
+Administratörer kan skapa om verifikat:
+
+- per verifikat med **Skapa om** på den utfällda raden
+- för en aviserings öppna verifikat från verifikatslåden eller aviseringsgruppen
+- i bulk genom att markera flera öppna verifikat och välja åtgärden för urvalet
+
+Använd funktionen först efter att inställningarna är korrigerade. Kontrollera sedan konteringsraderna innan verifikaten exporteras eller synkas.
 
 ## Verifikat för en specifik avisering
 
-Från en avisering kan du gå direkt till dess verifikat filtrerat. En banner högst upp visar att du ser verifikat för en specifik avisering — klicka på **Visa alla verifikat** för att ta bort filtret.
+Från en avisering kan du öppna dess verifikat direkt. En banner visar då att listan är filtrerad på aviseringen. Klicka på **Visa alla verifikat** för att återgå till hela registret.
+
+Aviseringens egen verifikatslåde visar fakturerings- och periodiseringsverifikat var för sig. Det är viktigt vid årsskiften: en decemberavisering med periodisering i januari kan till exempel exporteras i två olika räkenskapsår.
 
 ## Exportera SIE
 
-Klicka på **Exportera SIE** uppe till höger för att ladda ner alla verifikat som en SIE-fil. Filen kan importeras i ditt bokföringssystem.
+1. Filtrera listan så att rätt verifikat visas, eller markera verifikat i vyn **Alla verifikat**.
+2. Klicka på **Exportera SIE**. När ett urval är markerat visar knappen antalet verifikat som ingår, till exempel **Exportera 12 till SIE**.
+3. Spara filen eller filerna och importera dem i bokföringssystemet.
 
-1. Gå till **Bokföring** i huvudmenyn.
-2. Klicka på **Exportera SIE**.
-3. Spara filen på din dator.
-4. Importera filen i ditt bokföringssystem.
+En SIE4-fil omfattar en juridisk person och ett räkenskapsår. Om urvalet innehåller flera juridiska personer eller verifikat från flera räkenskapsår laddas därför flera SIE-filer ned automatiskt – en per juridisk person och räkenskapsår. Efter exporten får administratörer en åtgärd i bekräftelsen för att markera de exporterade verifikaten som bokförda.
 
-<Tip>
-När [Fortnox-integrationen](/installningar/integrationer) är aktiverad och kopplad för organisationen skickas obokförda verifikat till Fortnox automatiskt varje timme, och SIE-exporten behövs inte. Du kan också synka manuellt med knappen **Synka till Fortnox** uppe till höger — markera verifikat först för att bara synka urvalet.
-</Tip>
+## Synka till Fortnox
+
+När [Fortnox-integrationen](/installningar/integrationer) är aktiverad och kopplad visas knappen **Synka till Fortnox** uppe till höger. Synkroniseringen är manuell – Tenovo skickar inte verifikat automatiskt.
+
+- Utan markerade verifikat synkas alla ej bokförda verifikat i organisationen.
+- Med markerade verifikat synkas bara urvalet.
+
+Fortnox skapar verifikatserier, räkenskapsår och BAS-konton som saknas vid behov. Verifikat som har bokförts i Fortnox får ett Fortnox-verifikatnummer i Bokföring. Överföringen går åt ett håll: Tenovo läser inte in betalningar eller fakturor från Fortnox.
 
 ## Snabbstart
 
 <CardGroup>
   <Card title="Bokföringsinställningar" icon="book" href="/installningar/bokforing">
-    Ställ in BAS-konton, verifikatserier och periodisering.
+    Ställ in standardkonton för verifikat.
   </Card>
-  <Card title="Hyresaviseringar" icon="banknote" href="/hyror/oversikt">
-    Se aviseringar och betalningsstatus.
+  <Card title="Juridiska personer" icon="building-office" href="/installningar/juridiska-personer">
+    Hantera bolagsspecifika bokföringsinställningar.
   </Card>
   <Card title="Integrationer" icon="puzzle" href="/installningar/integrationer">
-    Se tillgängliga integrationer för överföring av verifikat.
+    Läs om Fortnox-integrationen.
   </Card>
 </CardGroup>

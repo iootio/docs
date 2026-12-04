@@ -67,6 +67,7 @@
           "fastigheter/hyresobjekt",
           "fastigheter/byggnader",
           "fastigheter/energi",
+          "fastigheter/klimat",
           "fastigheter/dokument",
           "fastigheter/besiktningar",
           "fastigheter/bygglov",

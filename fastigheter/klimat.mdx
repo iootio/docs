@@ -1,0 +1,44 @@
+---
+title: Klimat & värmesystem
+description: Följ driftdata från NIBE-värmepumpar på fastighets- och byggnadsnivå.
+---
+
+# Klimat & värmesystem
+
+Fliken **Klimat** på fastighetens detaljsida visar driftdata för värmesystem som hämtas från NIBE via [myUplink](/installningar/integrationer). Här följer du temperaturer, kompressordrift och tillskott utan att lämna fastighetsarbetsytan.
+
+## Förutsättningar
+
+För att se värmesystem behöver du:
+
+1. Koppla [myUplink (NIBE)](/installningar/integrationer) under **Inställningar → Integrationer**.
+2. Mappa varje värmesystem till rätt fastighet.
+3. Om fastigheten har flera byggnader kan du dessutom välja vilken byggnad systemet betjänar. Lämnas byggnad tom tolkas systemet som fastighetsgemensamt.
+
+Om inga värmesystem är kopplade visas ett tomt tillstånd med knappen **Öppna integrationer**. Om fastigheten har värmesystem men inget är kopplat till den byggnad du har markerat visas i stället en uppmaning att kontrollera byggnadsmappningen.
+
+## Vad du ser per värmesystem
+
+Varje värmesystem visas som ett eget kort med namn, tillverkare, modell, serienummer och tidpunkt för senaste uppdatering. Kortet innehåller:
+
+- **Utomhus** – aktuell utomhustemperatur
+- **Framledning** – faktisk framledningstemperatur, med beräknat värde och avvikelse när data finns
+- **ΔT** – differensen mellan framledning och retur
+- **Varmvatten** – aktuell varmvattentemperatur
+- **Kompressor** – status, och driftinformation när den finns
+- **Tillskott** – antal timmar tillsatsvärme i den valda perioden
+
+Under nyckeltalen visar diagrammet **Temperaturer** utomhus, framledning, beräknad framledning och retur över tid. Avsnittet **Givare** listar alla tillgängliga givare med senaste värde och tidpunkt.
+
+## Omfång och tidsperiod
+
+Fliken följer samma områdesträd som övriga fastighetsflikar:
+
+- Med **Hela fastigheten** markerat visas fastighetens samtliga värmesystem.
+- Med en **byggnad**, **våning** eller ett **hyresobjekt** markerat visas system som är kopplade till den byggnaden eller till objekt inom området.
+
+Diagram och nyckeltal hämtas för det tidsfönster du väljer i **Tidsperiod** till höger i arbetsytan. Med **Alla perioder** visas all tillgänglig historik. När du byter period dimmas den tidigare datan kort medan den nya perioden hämtas. Om det ännu inte finns mätdata i perioden visas ett meddelande om att synkroniseringen körs var femte minut.
+
+<Card title="Integrationer" icon="puzzle" href="/installningar/integrationer">
+  Läs mer om hur du kopplar myUplink och mappar värmesystem till fastigheter och byggnader.
+</Card>
