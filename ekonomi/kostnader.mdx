@@ -1,11 +1,11 @@
 ---
 title: Kostnader
-description: Samla vy över alla kostnader i organisationen – extraherade från dokument och manuella poster – med koppling till fastighet och leverantör.
+description: Samla vy över alla kostnader i organisationen – från uppladdade dokument och Fortnox-import – med koppling till fastighet och leverantör.
 ---
 
 # Kostnader
 
-Under **Ekonomi → Kostnader** ser du alla kostnader som är registrerade i organisationen – till exempel poster som Tenovo har extraherat när dokument analyserats. Det är den enda vyn som visar kostnader utan fastighetskoppling, så att inget faller mellan stolarna.
+Under **Ekonomi → Kostnader** ser du alla kostnader som är registrerade i organisationen. Kostnaderna kan komma från uppladdade dokument som Tenovo har analyserat eller från leverantörsfakturor som hämtats via [Fortnox-integrationen](/installningar/integrationer). Det är den enda vyn som visar kostnader utan fastighetskoppling, så att inget faller mellan stolarna.
 
 Kostnader kopplade till en specifik fastighet visas också under fliken **Utgifter** på fastighetens detaljsida – se [kostnader per fastighet](/fastigheter/kostnader).
 
@@ -25,15 +25,15 @@ Kostnader kopplade till en specifik fastighet visas också under fliken **Utgift
 
 ## Listan
 
-Varje rad visar beskrivning, kategori (Underhåll, Drift, Försäkring, Skatt, Renovering, Administration eller Övrigt), leverantör, fastighet, datum och belopp. Kostnader utan fastighetskoppling markeras med en **Okopplad**-badge, och kostnader vars källdokument är misstänkt felklassificerat markeras med **Kontrollera källa**.
+Varje rad visar beskrivning, kategori (Underhåll, Drift, Försäkring, Skatt, Renovering, Administration eller Övrigt), leverantör, fastighet, datum och belopp. Kolumnerna **Kostnad**, **Belopp**, **Kategori**, **Fastighet** och **Datum** är sorterbara. Kostnader utan fastighetskoppling markeras med en **Okopplad**-badge, och kostnader vars källdokument är misstänkt felklassificerat markeras med **Kontrollera källa**.
 
 För varje kostnad kan du:
 
-- **Visa källdokument** – öppna dokumentet som kostnaden extraherades från (dokumentikonen), där du kan granska och korrigera uppgifterna
+- **Visa källdokument** – öppna dokumentet som kostnaden kommer från (dokumentikonen, när ett källdokument finns), där du kan granska och korrigera uppgifterna
 - **Koppla** – koppla en okopplad kostnad till en fastighet via dialogen **Koppla kostnad till fastighet**
 
 <Note>
-Kostnader skapas i huvudsak automatiskt när Tenovo analyserar ett uppladdat dokument, till exempel en leverantörsfaktura eller ett kvitto. Korrigera eller komplettera uppgifterna på det dokument de extraherades från – se [Dokument](/dokument).
+Kostnader skapas automatiskt när Tenovo analyserar ett uppladdat dokument, till exempel en leverantörsfaktura eller ett kvitto. Kostnader från Fortnox skapas i stället av leverantörsfakturorna där; tillhörande fakturafiler importeras som dokument när behörigheten finns. Korrigera eller komplettera uppgifter på källdokumentet när ett sådant finns – se [Dokument](/dokument).
 </Note>
 
 <CardGroup>

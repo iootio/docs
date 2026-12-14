@@ -5,7 +5,7 @@ description: Matcha bank- och filinbetalningar mot hyresaviseringar innan bokfö
 
 # Inbetalningar
 
-På sidan **Inbetalningar** (under Ekonomi i huvudmenyn) matchar du inbetalningar mot hyresaviseringar. Inbetalningarna kommer antingen direkt från bankkontot via [Bankkoppling](/installningar/integrationer) eller från ett bankgiro-utdrag som du importerar som CSV. Matchade inbetalningar uppdaterar aviseringens betalningsstatus och skapar ett betalningsverifikat för bokföringen.
+På sidan **Inbetalningar** (under Ekonomi i huvudmenyn) matchar du inbetalningar mot hyresaviseringar. Inbetalningarna kommer antingen direkt från bankkontot via [Bankkoppling](/installningar/integrationer) eller från ett bankgiro-utdrag som du importerar som CSV. En matchning mot en öppen avisering uppdaterar aviseringens betalningsstatus och skapar ett betalningsverifikat för bokföringen. En inbetalning kan också länkas till en redan betald avisering för avstämningshistorik utan att belopp eller verifikat påverkas.
 
 <Note>
 Inbetalningar är en modul som måste vara aktiverad för din organisation. Läs mer på sidan om [moduler](/installningar/moduler) om du inte ser den i appen.
@@ -15,7 +15,7 @@ Inbetalningar är en modul som måste vara aktiverad för din organisation. Läs
 
 Det finns två sätt att få in inbetalningar:
 
-- **Bankkoppling** – om organisationen har kopplat [Bankkoppling (Enable Banking)](/installningar/integrationer) hämtas bokförda inbetalningar automatiskt flera gånger om dagen. Knappen **Hämta från bank nu** uppe till höger kör en hämtning direkt, och texten under visar när senaste hämtningen gjordes. Om Bankkoppling är tillgänglig men inte kopplad visas länken **Koppla bankkonto för automatisk hämtning →** som leder till [Inställningar > Integrationer](/installningar/integrationer).
+- **Bankkoppling** – om organisationen har kopplat [Bankkoppling (Enable Banking)](/installningar/integrationer) hämtas bokförda inbetalningar automatiskt två gånger om dagen. Knappen **Hämta från bank nu** uppe till höger kör en hämtning direkt, och texten under visar när senaste hämtningen gjordes. Om Bankkoppling är tillgänglig men inte kopplad visas länken **Koppla bankkonto för automatisk hämtning →** som leder till [Inställningar > Integrationer](/installningar/integrationer).
 - **CSV-import** – klicka på **Importera CSV** och välj ett bankgiro-utdrag från din bank. Filen förhandsgranskas i dialogen innan du importerar. Tenovo stödjer CSV-utfiler från SEB, Swedbank, Handelsbanken och Nordea – filen ska innehålla datum, belopp, OCR/referens och avsändare. Samma fil kan importeras flera gånger; dubbletter hoppas över automatiskt.
 
 Nya inbetalningar matchas automatiskt mot aviseringar där OCR-referensen stämmer exakt och beloppet täcker hela restbeloppet. Allt annat läggs under **Att granska** för manuell hantering.
@@ -37,14 +37,26 @@ Tre nyckeltal visas högst upp:
 Under fliken **Att granska** listas inbetalningar som inte matchats automatiskt. Varje rad visar datum, avsändare, källa (**Bank**, **CSV**, **Kivra** eller **Manuell**) och belopp. Kolumnen **Förslag** visar den avisering Tenovo tror att inbetalningen hör till, med en motivering – till exempel *OCR-träff*, *Namnträff* eller *Exakt belopp*.
 
 - **Matcha** – bekräftar förslaget direkt
-- **Välj annan…** / **Matcha…** – öppnar dialogen **Matcha inbetalning** där du söker och väljer bland öppna aviseringar
+- **Välj annan…** / **Matcha…** – öppnar dialogen **Matcha inbetalning** där du söker och väljer en avisering. Utöver öppna aviseringar kan redan betalda aviseringar visas med märket **Betald** om de ännu inte har en länkad importerad inbetalning.
 - **Ej hyra** – i åtgärdsmenyn; avfärdar inbetalningen om den inte är en hyresinbetalning (kan ångras direkt i meddelandet eller återställas under fliken **Avfärdade**)
 
-Täcker betalningen hela restbeloppet markeras aviseringen som betald – annars får den statusen **Delbetald**. Varje matchning skapar ett betalningsverifikat.
+Vid en matchning mot en öppen avisering markeras aviseringen som betald om betalningen täcker hela restbeloppet – annars får den statusen **Delbetald**. Matchningen skapar ett betalningsverifikat.
+
+Vid en matchning mot en redan betald avisering länkas inbetalningen bara för avstämning och historik. Det händer till exempel när aviseringen markerades som betald manuellt innan bankflödet kopplades. Aviseringens betalda belopp ändras inte, inget nytt verifikat skapas och högst en importerad inbetalning kan länkas till samma betalda avisering.
+
+## Dela upp en inbetalning
+
+En importerad inbetalning från bankflödet eller CSV-importen kan innehålla flera hyresbetalningar i samma insättning. Öppna åtgärdsmenyn på raden under **Att granska** och välj **Dela upp**.
+
+I dialogen fördelar du inbetalningen på minst två delar. Summan av delarna måste vara exakt samma som den ursprungliga inbetalningen. För varje del kan du välja en avisering direkt eller lämna delen omatchad. Samma avisering kan inte väljas för två delar.
+
+När uppdelningen sparas försvinner den ursprungliga raden från granskningslistan. Delarna visas i stället med märket **Delad**. Delar som kopplades till en avisering matchas direkt, medan omatchade delar ligger kvar under **Att granska**. Manuellt registrerade betalningar och betalningar från Kivra kan inte delas upp.
+
+Uppdelningen kan återföras med **Återför uppdelning** så länge alla delar fortfarande är omatchade och inte har avfärdats. Om en del redan har matchats måste den först kopplas loss under **Matchade**.
 
 ## Matchade
 
-Under fliken **Matchade** ser du kopplade inbetalningar med länk till aviseringen, matchningstyp (**Automatisk (OCR)** eller **Manuell**) och bokföringsstatus. Importerade inbetalningar kan kopplas loss med **Koppla loss** så länge verifikatet inte är bokfört – inbetalningen hamnar då tillbaka under **Att granska**.
+Under fliken **Matchade** ser du kopplade inbetalningar med länk till aviseringen, matchningstyp (**Automatisk (OCR)** eller **Manuell**) och bokföringsstatus. Importerade inbetalningar kan kopplas loss med **Koppla loss** – inbetalningen hamnar då tillbaka under **Att granska**. För en vanlig matchning krävs att betalningsverifikatet ännu inte är bokfört. En ren länkning mot en redan betald avisering har inget verifikat och kan kopplas loss direkt.
 
 ## Avfärdade
 

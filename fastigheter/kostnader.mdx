@@ -18,7 +18,19 @@ Fliken **Intäkter** visar ett kort med hyresjämförelse baserad på officiell 
 
 Under jämförelsen visas en **hyrestrend över tid** med ett diagram där du kan välja att visa 5 eller 10 år, och kryssa i **Län & rike** för att jämföra med regionala och rikstäckande snitt.
 
-Under kortet ligger fastighetens **hyresaviseringar**, filtrerade till det område du valt i områdesträdet. Markera en byggnad eller ett hyresobjekt i trädet för att se just deras underlag – samma filter gäller hyresjämförelsen. Väljer du dessutom ett tidsfönster i **Tidsperiod** visas bara aviseringar vars period överlappar det valet.
+Under kortet ligger fastighetens **hyresaviseringar**, filtrerade till det område du valt i områdesträdet. Markera en byggnad eller ett hyresobjekt i trädet för att se just deras underlag – samma områdesfilter gäller hyresjämförelsen.
+
+Aviseringsregistret har samma tabellformat som den globala hyresvyn:
+
+- sök på hyresgäst, period eller OCR-nummer
+- filtrera på aviseringsstatus
+- sortera på hyresgäst, status, förfallodatum eller belopp
+- klicka på en rad för att öppna aviseringens detaljsida
+- visa fler rader längst ner
+
+Över registret finns en månadslist grupperad per år. Den visar månadens belopp och statusfördelning för det valda områdets aviseringar. När du väljer en månad skrivs månaden in i arbetsytans gemensamma **Tidsperiod**; registret visar då aviseringar vars period överlappar månaden. Om periodens datum saknas används förfallodatumet i stället. Välj **Alla perioder** i Tidsperiod för att återgå till hela registret. Även andra tidsfönster i **Tidsperiod** filtrerar aviseringarna på samma överlappningsregel.
+
+Registret används för överblick och navigering. Utskick, betalningsregistrering och andra aviseringsåtgärder görs på [Hyresaviseringar](/hyror/oversikt) eller på aviseringens detaljsida.
 
 <Note>
 SCB-data avser hyra inklusive uppvärmning och vatten, exklusive hushållsel och garage. Data gäller hyresrätter som färdigställdes till och med året före undersökningsåret. Om ingen SCB-referensdata finns tillgänglig för kommunen visas ett meddelande om det.
@@ -30,16 +42,20 @@ Fliken **Utgifter** visar utgifter och kostnader som är kopplade till fastighet
 
 ### Så här skapas kostnader
 
-Kostnader registreras inte manuellt — de skapas automatiskt när Tenovo analyserar ett uppladdat dokument, till exempel en leverantörsfaktura eller ett kvitto. Vid analysen plockar AI:n ut belopp och beskrivning och kopplar kostnaden till fastigheten och leverantören.
+Kostnader registreras inte manuellt — de skapas automatiskt när Tenovo analyserar ett uppladdat dokument, till exempel en leverantörsfaktura eller ett kvitto. Om Fortnox är kopplat kan leverantörsfakturor som hämtas därifrån också skapa kostnader. Vid dokumentanalys plockar Tenovo ut belopp och beskrivning och kopplar kostnaden till fastigheten och leverantören när kopplingen är tydlig. Kostnader utan tydlig fastighetskoppling blir i stället okopplade för granskning.
 
 ### Vad du ser
 
-Listan är skrivskyddad och varje kostnadspost visas med:
+Kostnadsregistret använder samma tabellformat som den globala kostnadsvyn, men ersätter fastighetskolumnen med **Hyresobjekt**:
 
-- **Beskrivning** – vad kostnaden avser
-- **Belopp** – kostnaden i kronor
+- sök på beskrivning, leverantör eller hyresobjekt
+- sortera på kostnad, belopp, kategori, hyresobjekt eller datum
+- öppna källdokumentet med dokumentikonen när ett sådant finns
+- visa fler rader längst ner
 
-Kostnaderna ger dig en samlad bild av fastighetens utgifter jämte hyresintäkterna. Korrigera eller komplettera uppgifterna på det dokument de extraherades från — se [Dokument](/dokument).
+Kostnader utan hyresobjektskoppling markeras som **Gemensam**. De ligger kvar när en byggnad eller våning är vald eftersom de tillhör den omslutande fastigheten. När ett enskilt hyresobjekt är valt visas bara kostnader som är kopplade direkt till objektet.
+
+Kostnaderna ger en samlad bild av fastighetens utgifter jämte hyresintäkterna. Korrigera eller komplettera uppgifterna på källdokumentet när ett sådant finns — se [Dokument](/dokument).
 
 <Note>
 Alla kostnader i organisationen – inklusive poster utan fastighetskoppling – samlas under [Ekonomi → Kostnader](/ekonomi/kostnader). Där kan du också koppla en kostnad till en fastighet i efterhand.

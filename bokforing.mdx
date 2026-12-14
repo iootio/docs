@@ -92,12 +92,15 @@ En SIE4-fil omfattar en juridisk person och ett räkenskapsår. Om urvalet inneh
 
 ## Synka till Fortnox
 
-När [Fortnox-integrationen](/installningar/integrationer) är aktiverad och kopplad visas knappen **Synka till Fortnox** uppe till höger. Synkroniseringen är manuell – Tenovo skickar inte verifikat automatiskt.
+När [Fortnox-integrationen](/installningar/integrationer) är aktiverad och kopplad kan ej bokförda verifikat skickas manuellt till Fortnox. Tenovo skickar inte verifikat automatiskt.
 
-- Utan markerade verifikat synkas alla ej bokförda verifikat i organisationen.
-- Med markerade verifikat synkas bara urvalet.
+- Ett enskilt verifikat synkas med åtgärden **Synka** på verifikatsraden.
+- Flera verifikat synkas genom att markera dem i vyn **Alla verifikat** och klicka på **Synka N till Fortnox** uppe till höger. Det finns ingen separat åtgärd som automatiskt väljer alla ej bokförda verifikat i organisationen.
+- På aviseringens detaljsida kan verifikatslåden synka ett enskilt verifikat, eller alla synkbara verifikat för aviseringen när det finns fler än ett.
 
-Fortnox skapar verifikatserier, räkenskapsår och BAS-konton som saknas vid behov. Verifikat som har bokförts i Fortnox får ett Fortnox-verifikatnummer i Bokföring. Överföringen går åt ett håll: Tenovo läser inte in betalningar eller fakturor från Fortnox.
+Varje verifikat skickas till det Fortnoxbolag som är kopplat till verifikatets juridiska person. Fortnox skapar verifikatserier och BAS-konton som saknas vid behov, men räkenskapsåret måste redan finnas i Fortnox. Verifikat som har bokförts i Fortnox får ett Fortnox-verifikatnummer i Bokföring.
+
+Fortnox-kopplingen hämtar dessutom leverantörer, leverantörsfakturor och bilagor från Fortnox när inloggningen har rätt behörigheter. Det påverkar inte verifikaten i Bokföring, men importerade fakturor kan skapa kostnader och dokument i Tenovo. Läs mer på sidan om [integrationer](/installningar/integrationer).
 
 ## Snabbstart
 

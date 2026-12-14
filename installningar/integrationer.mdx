@@ -47,17 +47,24 @@ Hämtar aktuell väderdata och 10-dygnsprognoser från SMHIs öppna data-API. V�
 
 ### Fortnox
 
-Fortnox-integrationen skickar obokförda verifikat till Fortnox som verifikationer. Synkroniseringen är manuell: starta den med **Synka till Fortnox** på sidan [Bokföring](/bokforing), antingen för alla obokförda verifikat eller för de verifikat du markerat i listan. Överföringen går åt ett håll: Tenovo läser inte tillbaka betalningar eller fakturor från Fortnox. Integrationen är under utveckling och aktiveras per organisation via en funktionsflagga – om den är aktiverad för organisationen ser du Fortnox under tillgängliga integrationer och kan koppla den med **Koppla**.
+Fortnox-integrationen kopplas per juridisk person, inte en gång för hela organisationen. När du klickar på **Koppla** väljer du vilken juridisk person vars Fortnoxbolag ska anslutas. Organisationsnumret i Fortnox måste matcha den juridiska personens organisationsnummer. Om organisationen har flera juridiska personer kan varje bolag kopplas separat.
 
-När Fortnox är kopplat kan du klicka på **Konfigurera** för att se synkstatistik eller koppla bort integrationen.
+Integrationen arbetar i två riktningar:
+
+- **Verifikat till Fortnox** — obokförda verifikat skickas manuellt till Fortnox som verifikationer, antingen med **Synka** på ett verifikat eller för uttryckligen markerade verifikat på sidan [Bokföring](/bokforing). Varje verifikat synkas med rätt Fortnoxbolag utifrån sin juridiska person. Verifikatserier och BAS-konton som saknas skapas vid behov, men räkenskapsåret måste redan finnas i Fortnox.
+- **Kostnader från Fortnox** — leverantörer, leverantörsfakturor och tillhörande fakturafiler hämtas automatiskt i bakgrunden när inloggningen har rätt Fortnox-behörigheter. Importen skapar leverantörer, dokument och kostnader i Tenovo. Kostnader utan tydlig fastighetskoppling lämnas utan fastighet för granskning.
+
+Klicka på **Konfigurera** på kopplingen för att se bolag, synkstatistik och importstatus eller för att koppla bort integrationen. Med rätt behörigheter finns även knappen **Hämta kostnader nu**. Saknas behörighet för leverantörer, leverantörsfakturor och bilagor visas i stället **Uppdatera Fortnox-behörighet**.
+
+En äldre Fortnox-koppling utan kopplad juridisk person markeras som **Bolag saknas** och används inte för nya synkroniseringar. Koppla bort den och koppla sedan rätt juridisk person.
 
 <Note>
-Fortnox är ännu inte allmänt tillgängligt. Kontakta oss om du vill få tillgång. Under tiden kan du exportera [SIE-filer](/hyror/aviseringdetaljer) för att föra över verifikat till ditt bokföringssystem.
+Fortnox är ännu inte allmänt tillgängligt. Integrationen aktiveras per organisation via en funktionsflagga — kontakta oss om du vill få tillgång. Under tiden kan du exportera [SIE-filer](/bokforing) för att föra över verifikat till ditt bokföringssystem.
 </Note>
 
 ### Bankkoppling (Enable Banking)
 
-Hämtar bokförda inbetalningar direkt från organisationens bankkonton via Enable Banking och lägger dem på sidan [Inbetalningar](/hyror/betalningsavstamning), där de matchas mot obetalda aviseringar. Hämtningen sker automatiskt flera gånger om dagen, eller manuellt med **Hämta från bank nu**. Integrationen aktiveras per organisation via en funktionsflagga – om den är aktiverad ser du Bankkoppling under tillgängliga integrationer.
+Hämtar bokförda inbetalningar direkt från organisationens bankkonton via Enable Banking och lägger dem på sidan [Inbetalningar](/hyror/betalningsavstamning), där de matchas mot hyresaviseringar. Hämtningen sker automatiskt två gånger om dagen, eller manuellt med **Hämta från bank nu**. Integrationen aktiveras per organisation via en funktionsflagga – om den är aktiverad ser du Bankkoppling under tillgängliga integrationer.
 
 **Koppla Bankkoppling:**
 

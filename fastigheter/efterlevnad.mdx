@@ -1,20 +1,22 @@
 ---
 title: Efterlevnad
-description: Krav, försäkringar och serviceavtal samlade på fastigheten.
+description: Krav och försäkringar samlade på fastigheten.
 ---
 
 # Efterlevnad
 
-På fastighetens detaljsida samlar kortet **Efterlevnad** på fliken **Översikt** fastighetens efterlevnadskrav och försäkringar. Kortet visar en bricka per kravtyp – klicka på en bricka för att fälla ut den och hantera respektive registers poster direkt på plats:
+På fastighetens detaljsida samlar kortet **Efterlevnad** på fliken **Översikt** fastighetens efterlevnadskrav och försäkringar. Kortet visar en bricka per kravtyp – klicka på en bricka för att öppna en sidopanel med status, dokument och respektive register:
 
 - **Krav** – energideklarationer, OVK, hissbesiktningar och övriga kravtyper
-- **Försäkring** – försäkringsbrev och policyn
+- **Försäkring** – policyer, försäkringsbrev och skador
+
+Sidopanelen är också platsen där manuella poster läggs till, redigeras och tas bort. Som genväg kan ett dokument släppas direkt på en bricka för att öppna uppladdningen med filen ifylld.
 
 Service- och leverantörsavtal hanteras i stället under undervyn **Serviceavtal** på fliken **Leverantörer**.
 
 ## Krav
 
-De utfällda kravbrickorna samlar fastighetens efterlevnadskrav. Tenovo hämtar automatiskt energideklarationer från Boverket när fastigheten registreras. Du kan också lägga till poster manuellt.
+Sidopanelerna för krav samlar fastighetens efterlevnadskrav. Tenovo hämtar automatiskt energideklarationer från Boverket när fastigheten registreras. Du kan också lägga till poster manuellt i sidopanelen. Kopplade dokument listas högst upp och kan förhandsvisas direkt i panelen.
 
 ### Kravtyper
 
@@ -42,20 +44,20 @@ En kravpost kan ha följande resultat:
 
 ### Lägga till en kravpost
 
-1. Öppna en fastighet och fäll ut önskad kravbricka på **Efterlevnad**-kortet under fliken **Översikt**.
-2. Klicka på **Lägg till manuellt** i den utfällda brickan (visas för administratörer).
+1. Öppna en fastighet och klicka på önskad kravbricka på **Efterlevnad**-kortet under fliken **Översikt**.
+2. Klicka på **Lägg till manuellt** i sidopanelen (visas för administratörer).
 3. Välj typ, fyll i titel, utfört datum, giltig till, utförare och detaljer (beror på typ).
 4. Klicka på **Skapa** (eller **Spara ändringar** om du redigerar en post).
 
 <Note>
-Brickan **Energideklaration** har inget manuellt tillägg – deklarationer kommer från Boverket eller från ett uppladdat dokument. Om Boverket har kontrollerats men ingen energideklaration hittades visas en information om att kontrollen har gjorts; [ladda upp deklarationen som dokument](/fastigheter/dokument) om den finns.
+Brickan **Energideklaration** har inget manuellt tillägg – deklarationer kommer från Boverket eller från ett uppladdat dokument. Om Boverket har kontrollerats men ingen energideklaration hittades visas information om att kontrollen har gjorts; [ladda upp deklarationen som dokument](/fastigheter/dokument) om den finns.
 </Note>
 
-Vissa krav är villkorade av vad fastigheten har. **Hissbesiktning** styrs av Lantmäteriets uppgift om hiss – administratörer kan korrigera den med **Markera som ingen hiss** eller **Markera som hiss finns** på översiktsbrickan. **Sotning** styrs av en egen deklaration: administratörer anger om fastigheten har eldstad med **Markera som eldstad finns** eller **Markera som ingen eldstad**. Utan deklarering visas sotningskravet som *Okänt*.
+Vissa krav är villkorade av vad fastigheten har. **Hissbesiktning** styrs av Lantmäteriets uppgift om hiss – administratörer kan korrigera den med **Markera som ingen hiss** eller **Markera som hiss finns** i kravets sidopanel. **Sotning** styrs av en egen deklaration: administratörer anger om fastigheten har eldstad med **Markera som eldstad finns** eller **Markera som ingen eldstad**. Utan deklarering visas sotningskravet som *Okänt*.
 
 ## Brandskydd (SBA)
 
-Brickan **Brandskydd (SBA)** på Efterlevnad-kortet hanterar fastighetens systematiska brandskyddsarbete enligt lag (2003:778). Till skillnad från övriga kravposter registreras brandskyddet som ett strukturerat underlag – klicka på **Registrera brandskydd** i den utfällda brickan och fyll i:
+Brickan **Brandskydd (SBA)** på Efterlevnad-kortet öppnar sidopanelen för fastighetens systematiska brandskyddsarbete enligt lag (2003:778). Till skillnad från övriga kravposter registreras brandskyddet som ett strukturerat underlag – klicka på **Registrera brandskydd** i sidopanelen och fyll i:
 
 - **Brandskyddsansvarig** – personen som ansvarar för det systematiska brandskyddsarbetet
 - **Senaste årsöversyn** – den årliga genomgången av brandskyddsarbetet; nästa förfaller 12 månader senare och styr kravets status
@@ -64,7 +66,7 @@ Brickan **Brandskydd (SBA)** på Efterlevnad-kortet hanterar fastighetens system
 - **Utrustning** – ett register över brandskyddsutrustning med typ (brandsläckare, brandlarm, utrymningslarm, nödbelysning, brandvarnare, utrymningsplaner, branddörrar eller annan), antal, placering och datum för senaste kontroll
 - **Anteckningar**
 
-Brickan visar statusen **Registrerad**, **Årsöversyn närmar sig** eller **Årsöversyn försenad** utifrån den senaste årsöversynen. En registrering kan redigeras eller tas bort i den utfällda brickan. Brandskyddsdokumentation kan dessutom laddas upp som vanliga dokument under fliken **Dokument**.
+Brickan visar statusen **Registrerad**, **Årsöversyn närmar sig** eller **Årsöversyn försenad** utifrån den senaste årsöversynen. Registreringen redigeras eller tas bort i sidopanelen. Brandskyddsdokumentation kan dessutom laddas upp som vanliga dokument under fliken **Dokument**.
 
 ### Uppföljning av utgående krav
 
@@ -74,7 +76,7 @@ Vill du ha en påminnelse vid ett specifikt datum kan du skapa en händelse manu
 
 ## Försäkringar
 
-Brickan **Försäkring** på Efterlevnad-kortet hanterar fastighetens försäkringspolicyer – fäll ut den för att se och redigera registret. Läs mer på sidan om [försäkringar](/forsakringar).
+Brickan **Försäkring** på Efterlevnad-kortet öppnar sidopanelen med fastighetens fulla försäkringsregister – policyer, försäkringsbrev och skador kan granskas och redigeras där. Läs mer på sidan om [försäkringar](/forsakringar).
 
 ## Serviceavtal
 

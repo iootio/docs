@@ -1,11 +1,11 @@
 ---
 title: Abonnemang
-description: Hantera ditt Tenovo-abonnemang — paket, antal hyresobjekt och faktureringsperiod.
+description: Hantera organisationens Tenovo-abonnemang — paket, antal hyresobjekt och faktureringsperiod.
 ---
 
 # Abonnemang
 
-Under **Inställningar > Abonnemang** hanterar du ditt abonnemang och ser hur många hyresobjekt du använder av din plans gräns. Du kan byta paket och välja mellan månadsvis och årsbetalning.
+Under **Inställningar > Abonnemang** hanterar du organisationens abonnemang och ser hur många hyresobjekt som används av planens gräns. Här väljer du paket och faktureringsperiod.
 
 Alla funktioner i Tenovo ingår i varje paket — det enda som skiljer paketen åt är hur många hyresobjekt du kan hantera.
 
@@ -43,13 +43,15 @@ Att byta paket eller faktureringsperiod kräver rollen **administratör** i orga
 
 1. Gå till **Inställningar > Abonnemang**.
 2. Välj faktureringsperiod med växeln uppe till höger (**Månadsvis** eller **Årsbetalning**).
-3. Klicka på **Välj** på det paket du vill byta till.
+3. Klicka på **Begär [paket]** på ett annat betalt paket. Om du bara ändrar faktureringsperiod på det nuvarande betalda paketet heter knappen i stället **Begär månadsvis** eller **Begär årsbetalning**.
 4. Bekräfta i dialogen som visas.
 
-Dialogen visar det nya priset och när faktureringsperioden förnyas. När du byter paket startar faktureringsperioden om idag.
+Dialogen visar det nya priset och den valda faktureringsperioden. Valet är en begäran — det nuvarande paketet, priset och förnyelsedatumet ändras inte direkt. Det nya paketet aktiveras först när betalningen har bekräftats. Medan begäran väntar visar sidan bannern **Paketbyte väntar på betalning** och det begärda paketkortet märks som **Väntar på betalning**.
+
+Nedgång till **Gratis** sker direkt med knappen **Välj Gratis** och avbryter samtidigt en eventuell väntande paketbegäran. Knappen på det aktuella paketet med den aktuella faktureringsperioden visar **Aktivt** och kan inte väljas igen.
 
 <Note>
-Du kan inte välja ett paket vars hyresobjektgräns är lägre än ditt nuvarande antal hyresobjekt. Knappen visas i stället som **För många objekt**. Ta bort oanvända hyresobjekt först om du vill byta ner.
+Du kan inte välja ett paket vars hyresobjektgräns är lägre än organisationens nuvarande antal hyresobjekt. Knappen visas i stället som **För många objekt**. Ta bort oanvända hyresobjekt först om du vill byta ner.
 </Note>
 
 ## Faktureringsperiod
@@ -59,18 +61,14 @@ Du kan välja mellan två faktureringsperioder:
 - **Månadsvis** — faktureras varje månad
 - **Årsbetalning** — faktureras årsvis med 20 % rabatt
 
-Att byta faktureringsperiod på ett betalt paket startar faktureringscykeln om idag. På gratisnivån sparas valet men ingen faktureringsperiod startas förrän du väljer ett betalt paket.
-
-<Warning>
-Om du byter från årsbetalning till månadsvis mitt i en pågående period förlorar du återstående förbetald tid utan återbäring. En varning visas med hur lång tid som återstår innan du bekräftar bytet.
-</Warning>
+Faktureringsperiodväxeln styr vilken period som ingår i nästa paketbegäran. Om organisationen redan har ett betalt paket är även ett byte av faktureringsperiod en betald förfrågan — den aktiveras först när betalningen har bekräftats. Den pågående faktureringscykeln och redan betald tid påverkas inte av själva förfrågan.
 
 ## Enterprise
 
 För bestånd över 100 hyresobjekt eller allmännyttan erbjuder Tenovo anpassad migrering, SLA och volymprissättning. Klicka på **Boka demomöte** på Enterprise-kortet för att komma i kontakt.
 
 <Note>
-Om du når gränsen för antal hyresobjekt i din plan visas en banner i appen med uppmaning att uppgradera. Du kan fortfarande se dina befintliga hyresobjekt, men inte lägga till fler.
+Om du når gränsen för antal hyresobjekt i organisationens plan visas en banner i appen med uppmaning att uppgradera. Du kan fortfarande se befintliga hyresobjekt, men inte lägga till fler.
 </Note>
 
 <CardGroup>
